@@ -1,13 +1,15 @@
 import argparse
+from collections.abc import Callable
 from datetime import date
 from pathlib import Path
 
 from labrent.application.loan_service import LoanService
+from labrent.domain.repository import LoanRepository
 from labrent.infrastructure.json_repository import DataFileCorrupted, JsonLoanRepository
 from labrent.reports import format_report, summarize
 
 
-def build_parser():
+def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="labrent")
     parser.add_argument("--data", default="data/loans.json")
     parser.add_argument("--today", default=None)
@@ -26,7 +28,9 @@ def build_parser():
     return parser
 
 
-def cmd_add(args, repo, service, today):
+def cmd_add(
+    args: argparse.Namespace, repo: LoanRepository, service: LoanService, today: date
+) -> int:
     try:
         loaned = date.fromisoformat(args.loaned_at)
         due = date.fromisoformat(args.due_at)
@@ -44,7 +48,9 @@ def cmd_add(args, repo, service, today):
     return 2
 
 
-def cmd_return(args, repo, service, today):
+def cmd_return(
+    args: argparse.Namespace, repo: LoanRepository, service: LoanService, today: date
+) -> int:
     if service.return_loan(args.equipment_id) == "RETURNED":
         print("Zarejestrowano zwrot " + args.equipment_id)
         return 0
@@ -52,7 +58,9 @@ def cmd_return(args, repo, service, today):
     return 1
 
 
-def cmd_list(args, repo, service, today):
+def cmd_list(
+    args: argparse.Namespace, repo: LoanRepository, service: LoanService, today: date
+) -> int:
     loans = service.active_loans()
     if len(loans) == 0:
         print("Brak aktywnych wypozyczen")
@@ -66,7 +74,9 @@ def cmd_list(args, repo, service, today):
     return 0
 
 
-def cmd_overdue(args, repo, service, today):
+def cmd_overdue(
+    args: argparse.Namespace, repo: LoanRepository, service: LoanService, today: date
+) -> int:
     count = 0
     for loan in service.active_loans():
         if loan.is_overdue(today):
@@ -80,19 +90,25 @@ def cmd_overdue(args, repo, service, today):
     return 0
 
 
-def cmd_next_due(args, repo, service, today):
+def cmd_next_due(
+    args: argparse.Namespace, repo: LoanRepository, service: LoanService, today: date
+) -> int:
     print("Najblizszy termin zwrotu: " + service.earliest_due().isoformat())
     return 0
 
 
-def cmd_report(args, repo, service, today):
+def cmd_report(
+    args: argparse.Namespace, repo: LoanRepository, service: LoanService, today: date
+) -> int:
     loans = repo.load_all()
     summary = summarize(loans, today)
     print(format_report(loans, today))
     return 0
 
 
-COMMANDS = {
+Command = Callable[[argparse.Namespace, LoanRepository, LoanService, date], int]
+
+COMMANDS: dict[str, Command] = {
     "add": cmd_add,
     "return": cmd_return,
     "list": cmd_list,
@@ -102,7 +118,7 @@ COMMANDS = {
 }
 
 
-def main(argv=None):
+def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     repo = JsonLoanRepository(Path(args.data))
     service = LoanService(repo)
