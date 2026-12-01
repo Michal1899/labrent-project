@@ -38,3 +38,15 @@ Dane z narzędzi uruchomionych **przed** zmianami. Polecenia: `uv run ruff check
 ## 5. Definition of Done (zadanie 12)
 
 - [ ] 
+
+## 2. Konfiguracja Ruff
+
+| Decyzja          | Wartość                                      | Uzasadnienie                                                                                           |
+|------------------|----------------------------------------------|--------------------------------------------------------------------------------------------------------|
+| line-length      | 88                                           | Domyślna długość Ruffa i Blacka. Kod mieści się w dwóch oknach obok siebie, a diffy są czytelne.       |
+| target-version   | py311                                        | Zgodna z `requires-python = ">=3.11"`, więc Ruff nie sugeruje składni nowszej niż wspierana.           |
+| src              | ["src"]                                      | Pakiet `labrent` leży w `src/`, więc `I001` poprawnie odróżnia importy własne od zewnętrznych.         |
+| select           | E, F, W, I, N, UP, B, SIM, C90               | Jawna lista: styl (E, W), błędy (F, B), importy (I), nazwy (N), modernizacja (UP), uproszczenia (SIM), złożoność (C90). |
+| max-complexity   | 8                                            | Wartość z zadania. Funkcja z 8 ścieżkami nadal mieści się w głowie, a domyślne 10 przepuszcza zbyt dużo. |
+
+Liczba naruszeń po włączeniu konfiguracji: **<wpisz N z `Found N errors.`>**
