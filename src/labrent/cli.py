@@ -52,54 +52,66 @@ def cmd_return(args, repo, service, today):
     return 1
 
 
-def main(argv=None):
-    parser = build_parser()
-    args = parser.parse_args(argv)
+def cmd_list(args, repo, service, today):
+    loans = service.active_loans()
+    if len(loans) == 0:
+        print("Brak aktywnych wypozyczen")
+        return 0
+    for loan in loans:
+        marker = "!" if loan.due_at < today else " "
+        print(
+            f"{marker} {loan.equipment_id} -> {loan.borrower_id} "
+            f"(do {loan.due_at.isoformat()})"
+        )
+    return 0
 
+
+def cmd_overdue(args, repo, service, today):
+    count = 0
+    for loan in service.active_loans():
+        if loan.is_overdue(today):
+            count = count + 1
+            print(
+                f"{loan.equipment_id} {loan.borrower_id} "
+                f"{(today - loan.due_at).days} dni po terminie"
+            )
+    if count == 0:
+        print("Brak przeterminowanych wypozyczen")
+    return 0
+
+
+def cmd_next_due(args, repo, service, today):
+    print("Najblizszy termin zwrotu: " + service.earliest_due().isoformat())
+    return 0
+
+
+def cmd_report(args, repo, service, today):
+    loans = repo.load_all()
+    summary = summarize(loans, today)
+    print(format_report(loans, today))
+    return 0
+
+
+COMMANDS = {
+    "add": cmd_add,
+    "return": cmd_return,
+    "list": cmd_list,
+    "overdue": cmd_overdue,
+    "next-due": cmd_next_due,
+    "report": cmd_report,
+}
+
+
+def main(argv=None):
+    args = build_parser().parse_args(argv)
     repo = JsonLoanRepository(Path(args.data))
     service = LoanService(repo)
     today = date.today() if args.today is None else date.fromisoformat(args.today)
-
+    handler = COMMANDS.get(args.command)
+    if handler is None:
+        return 2
     try:
-        if args.command == "add":
-            return cmd_add(args, repo, service, today)
-        elif args.command == "return":
-            return cmd_return(args, repo, service, today)
-        elif args.command == "list":
-            loans = service.active_loans()
-            if len(loans) == 0:
-                print("Brak aktywnych wypozyczen")
-            else:
-                for loan in loans:
-                    if loan.due_at < today:
-                        marker = "!"
-                    else:
-                        marker = " "
-                    print(
-                        f"{marker} {loan.equipment_id} -> {loan.borrower_id} (do {loan.due_at.isoformat()})"
-                    )
-            return 0
-        elif args.command == "overdue":
-            count = 0
-            for loan in service.active_loans():
-                if loan.is_overdue(today):
-                    count = count + 1
-                    print(
-                        f"{loan.equipment_id} {loan.borrower_id} {(today - loan.due_at).days} dni po terminie"
-                    )
-            if count == 0:
-                print("Brak przeterminowanych wypozyczen")
-            return 0
-        elif args.command == "next-due":
-            print("Najblizszy termin zwrotu: " + service.earliest_due().isoformat())
-            return 0
-        elif args.command == "report":
-            loans = repo.load_all()
-            summary = summarize(loans, today)
-            print(format_report(loans, today))
-            return 0
-        else:
-            return 2
+        return handler(args, repo, service, today)
     except DataFileCorrupted:
         print("Uszkodzony plik danych")
         return 3
