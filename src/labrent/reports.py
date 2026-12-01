@@ -28,7 +28,11 @@ def summarize(loans: list[Loan], today: date) -> Summary:
     return {"active": active, "closed": closed, "overdue": overdue, "ratio": ratio}
 
 
-def format_report(loans: list[Loan], today: date, lines: list[str] = []) -> str:
+def format_report(
+    loans: list[Loan], today: date, lines: list[str] | None = None
+) -> str:
+    if lines is None:
+        lines = []
     lines.append("LabRent - raport wypozyczen")
     lines.append("Data: %s" % today.isoformat())
     summary = summarize(loans, today)

@@ -15,9 +15,11 @@ class LoanResult(StrEnum):
 
 
 class LoanService:
-    def __init__(self, repository: LoanRepository, history: list[str] = []) -> None:
+    def __init__(
+        self, repository: LoanRepository, history: list[str] | None = None
+    ) -> None:
         self.repository = repository
-        self.history = history
+        self.history: list[str] = [] if history is None else history
 
     def find_active(self, loans: list[Loan], equipment_id: str) -> Loan | None:
         for loan in loans:
