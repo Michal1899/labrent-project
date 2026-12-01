@@ -2,7 +2,7 @@ import argparse
 from datetime import date
 from pathlib import Path
 
-from labrent.application.loan_service import loanService
+from labrent.application.loan_service import LoanService
 from labrent.infrastructure.json_repository import DataFileCorrupted, JsonLoanRepository
 from labrent.reports import format_report, summarize
 
@@ -26,7 +26,7 @@ def main(argv=None):
     args = parser.parse_args(argv)
 
     repo = JsonLoanRepository(Path(args.data))
-    service = loanService(repo)
+    service = LoanService(repo)
     today = date.today() if args.today is None else date.fromisoformat(args.today)
 
     try:
@@ -37,7 +37,7 @@ def main(argv=None):
             except ValueError:
                 print("Bledna data, uzyj formatu RRRR-MM-DD")
                 return 2
-            result = service.RegisterLoan(
+            result = service.register_loan(
                 args.equipment_id, args.borrower_id, loaned, due
             )
             if result == "CREATED":

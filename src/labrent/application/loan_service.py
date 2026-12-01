@@ -13,7 +13,7 @@ class LoanResult(StrEnum):
     NOT_FOUND = "NOT_FOUND"
 
 
-class loanService:
+class LoanService:
     def __init__(self, repository, history=[]):
         self.repository = repository
         self.history = history
@@ -24,7 +24,7 @@ class loanService:
                 return l
         return None
 
-    def RegisterLoan(
+    def register_loan(
         self, equipment_id: str, borrower_id: str, loaned_at: date, due_at: date
     ) -> LoanResult:
         loans = self.repository.load_all()
