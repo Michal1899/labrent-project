@@ -33,7 +33,7 @@ Dane z narzędzi uruchomionych **przed** zmianami. Polecenia: `uv run ruff check
 
 | Co świadomie nie zostało naprawione | Dlaczego | Koszt zaniechania | Właściciel | Rewizja |
 |---|---|---|---|---|
-| | | | | |
+| Nazwy wyjątków `InvalidLoanData` i `DataFileCorrupted` (reguła N818: brak przyrostka `Error`) | To publiczne nazwy domenowe używane w CLI, repozytorium i testach. Zmiana nazw nie poprawia zachowania programu, więc ignorujemy regułę z komentarzem w `pyproject.toml` (`ignore = ["N818"]`). | Niezgodność z konwencją PEP 8: nowy kod może kopiować nazwy bez `Error`, a koszt późniejszej zmiany nazw rośnie z każdym nowym użyciem. | Michał Karaś | 2027-01-31 (koniec semestru, przed oddaniem projektu) |
 
 ## 5. Definition of Done (zadanie 12)
 
@@ -58,4 +58,4 @@ Liczba naruszeń po włączeniu konfiguracji: **<wpisz N z `Found N errors.`>**
 
 Przykłady zmian z `git diff`:
 1. <opis pierwszej zmiany własnymi słowami, z nazwą pliku>
-2. <opis drugiej zmiany własnymi słowami, z nazwą pliku>git 
+2. <opis drugiej zmiany własnymi słowami, z nazwą pliku>
