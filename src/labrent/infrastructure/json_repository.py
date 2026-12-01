@@ -15,7 +15,7 @@ class JsonLoanRepository:
         self.path = Path(path)
 
     def load_all(self) -> list[Loan]:
-        if self.path.exists() == False:
+        if not self.path.exists():
             return []
         try:
             raw = json.loads(self.path.read_text(encoding="utf-8"))

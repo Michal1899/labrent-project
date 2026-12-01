@@ -23,7 +23,7 @@ class LoanService:
 
     def find_active(self, loans: list[Loan], equipment_id: str) -> Loan | None:
         for loan in loans:
-            if loan.equipment_id == equipment_id and loan.is_active == True:
+            if loan.equipment_id == equipment_id and loan.is_active:
                 return loan
         return None
 
@@ -31,7 +31,7 @@ class LoanService:
         self, equipment_id: str, borrower_id: str, loaned_at: date, due_at: date
     ) -> LoanResult:
         loans = self.repository.load_all()
-        if self.find_active(loans, equipment_id) != None:
+        if self.find_active(loans, equipment_id) is not None:
             return LoanResult.UNAVAILABLE
         try:
             loan = Loan(equipment_id, borrower_id, loaned_at, due_at)
@@ -44,7 +44,7 @@ class LoanService:
     def return_loan(self, equipment_id: str) -> LoanResult:
         loans = self.repository.load_all()
         found = self.find_active(loans, equipment_id)
-        if found == None:
+        if found is None:
             return LoanResult.NOT_FOUND
         updated = [
             replace(loan, is_active=False) if loan is found else loan for loan in loans

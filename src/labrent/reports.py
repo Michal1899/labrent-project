@@ -18,7 +18,7 @@ def summarize(loans: list[Loan], today: date) -> Summary:
     closed = 0
     overdue = 0
     for loan in loans:
-        if loan.is_active == True:
+        if loan.is_active:
             active += 1
             if loan.due_at < today:
                 overdue += 1
