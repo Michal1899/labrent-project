@@ -27,7 +27,12 @@ Dane z narzędzi uruchomionych **przed** zmianami. Polecenia: `uv run ruff check
 
 | Reguła | Miejsce | Ryzyko, jeśli zostawimy | Co zrobiono |
 |---|---|---|---|
-| | | | |
+| B006 | `reports.py` (`format_report`), `loan_service.py` (`LoanService.__init__`) | Lista domyślna jest wspólna dla wszystkich wywołań: kolejne raporty dopisywały się do poprzednich, a serwisy dzieliły jedną historię. | Domyślna wartość `None` i nowa lista tworzona w funkcji. Dwa testy, najpierw czerwone, w osobnym commicie. |
+| E722 | `loan_service.py` (`register_loan`) | Gołe `except:` łapało też błędy programisty i przerwanie programu, ukrywając je jako wynik INVALID. | `except InvalidLoanData`. To zmiana zachowania: nieoczekiwane wyjątki są teraz propagowane. |
+| B904 | `json_repository.py` (`load_all`) | Ślad błędu gubi pierwotną przyczynę (OSError lub JSONDecodeError). | `raise ... from exc`. |
+| E711, E712 | `loan_service.py`, `json_repository.py`, `reports.py` | Poprawka uznawana za niebezpieczną: dla typów z własnym `__eq__` porównanie `== True` lub `== None` może dać inny wynik niż warunek. | Zamieniono na `is None`, `is not None` i zwykły warunek. Zmiany przejrzane ręcznie, bo `is_active` jest typu `bool`. |
+| F841 | `cli.py` (`cmd_report`) | Martwy kod: wynik `summarize` nigdzie nie był użyty, a `format_report` i tak liczy podsumowanie sam. | Usunięto zmienną i nieużywany import `summarize`. |
+| SIM103, UP031, B007 | `loan.py` (`is_overdue`), `reports.py` | Zbędna rozbudowa warunku, formatowanie `%` i nieużywany licznik pętli: gorsza czytelność, ryzyko błędów przy zmianach. | `return self.is_active and today > self.due_at`, f-string zamiast `%`, pętla bez `enumerate`. Zachowanie bez zmian, testy zielone. |
 
 ## 4. Rejestr długu technicznego (zadanie 10)
 
