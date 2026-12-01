@@ -7,3 +7,5 @@ data/*.json
 .ruff_cache/
 .mypy_cache/
 ._*
+._*
+.DS_Store
