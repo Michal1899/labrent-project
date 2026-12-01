@@ -30,3 +30,9 @@ def test_report_mentions_each_loan():
     text = format_report(sample(), TODAY)
     assert "EQ-001 S-101 AKTYWNE" in text
     assert "EQ-002 S-102 ZWROCONE" in text
+
+
+def test_report_does_not_accumulate_lines_between_calls():
+    first = format_report(sample(), TODAY)
+    second = format_report(sample(), TODAY)
+    assert first == second

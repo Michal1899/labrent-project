@@ -60,3 +60,10 @@ def test_earliest_due_returns_minimum_of_active_loans():
         [Loan("A", "S", D1, D2), Loan("B", "S", D1, date(2026, 11, 25))]
     )
     assert LoanService(repo).earliest_due() == date(2026, 11, 25)
+
+
+def test_history_is_not_shared_between_services():
+    first = LoanService(InMemoryRepository())
+    second = LoanService(InMemoryRepository())
+    first.register_loan("EQ-001", "S-101", D1, D2)
+    assert second.history == []
