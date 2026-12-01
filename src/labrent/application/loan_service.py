@@ -3,6 +3,7 @@ from datetime import date
 from enum import StrEnum
 
 from labrent.domain.loan import Loan
+from labrent.domain.repository import LoanRepository
 
 
 class LoanResult(StrEnum):
@@ -14,11 +15,11 @@ class LoanResult(StrEnum):
 
 
 class LoanService:
-    def __init__(self, repository, history=[]):
+    def __init__(self, repository: LoanRepository, history: list[str] = []) -> None:
         self.repository = repository
         self.history = history
 
-    def find_active(self, loans, equipment_id: str) -> Loan | None:
+    def find_active(self, loans: list[Loan], equipment_id: str) -> Loan | None:
         for loan in loans:
             if loan.equipment_id == equipment_id and loan.is_active == True:
                 return loan
@@ -51,7 +52,7 @@ class LoanService:
         return LoanResult.RETURNED
 
     def active_loans(self) -> list[Loan]:
-        result = []
+        result: list[Loan] = []
         for loan in self.repository.load_all():
             if loan.is_active:
                 result.append(loan)

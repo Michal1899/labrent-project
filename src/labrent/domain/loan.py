@@ -14,7 +14,7 @@ class Loan:
     due_at: date
     is_active: bool = True
 
-    def __post_init__(self):
+    def __post_init__(self) -> None:
         if not self.equipment_id.strip():
             raise InvalidLoanData("equipment_id cannot be blank")
         if not self.borrower_id.strip():
