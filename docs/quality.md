@@ -77,4 +77,12 @@ Doprowadziłem `uv run mypy` do zera błędów bez `# type: ignore`. Kontrakt re
 
 ## 5. Definition of Done (zadanie 12)
 
-- [ ]
+Zmiana jest gotowa do scalenia, gdy spełnia wszystkie punkty:
+
+- [ ] `uv run python scripts/check.py` przechodzi (kod wyjścia 0).
+- [ ] `uv run ruff check` i `uv run ruff format --check` nie zgłaszają uwag.
+- [ ] `uv run mypy` kończy się bez błędów i w kodzie nie ma `# type: ignore`.
+- [ ] `uv run pytest -q` przechodzi, a każda zmiana zachowania ma test, który wcześniej był czerwony.
+- [ ] Formatowanie jest w osobnym commicie `style:` zawierającym wyłącznie wynik `ruff format` (`git show --stat`), a jego SHA jest w `.git-blame-ignore-revs`.
+- [ ] Każdy wyjątek od reguły ma komentarz w konfiguracji i wpis w rejestrze długu technicznego (sekcja 4).
+
