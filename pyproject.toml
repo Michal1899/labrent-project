@@ -1,0 +1,20 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "labrent"
+version = "0.1.0"
+description = "Uczelniana wypożyczalnia sprzętu"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+labrent = "labrent.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8.0", "ruff~=0.17.6", "mypy~=2.4"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
