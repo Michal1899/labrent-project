@@ -50,3 +50,12 @@ Dane z narzędzi uruchomionych **przed** zmianami. Polecenia: `uv run ruff check
 | max-complexity   | 8                                            | Wartość z zadania. Funkcja z 8 ścieżkami nadal mieści się w głowie, a domyślne 10 przepuszcza zbyt dużo. |
 
 Liczba naruszeń po włączeniu konfiguracji: **<wpisz N z `Found N errors.`>**
+
+## 2a. Poprawki automatyczne (zadanie 4)
+
+- Naruszeń przed: <N>, naprawiono: <N − M>, pozostało: <M>.
+- Użyto `ruff check --fix` bez `--unsafe-fixes`.
+
+Przykłady zmian z `git diff`:
+1. <opis pierwszej zmiany własnymi słowami, z nazwą pliku>
+2. <opis drugiej zmiany własnymi słowami, z nazwą pliku>git 
