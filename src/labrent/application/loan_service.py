@@ -19,9 +19,9 @@ class LoanService:
         self.history = history
 
     def find_active(self, loans, equipment_id: str) -> Loan | None:
-        for l in loans:
-            if l.equipment_id == equipment_id and l.is_active == True:
-                return l
+        for loan in loans:
+            if loan.equipment_id == equipment_id and loan.is_active == True:
+                return loan
         return None
 
     def register_loan(
@@ -43,20 +43,22 @@ class LoanService:
         found = self.find_active(loans, equipment_id)
         if found == None:
             return LoanResult.NOT_FOUND
-        updated = [replace(l, is_active=False) if l is found else l for l in loans]
+        updated = [
+            replace(loan, is_active=False) if loan is found else loan for loan in loans
+        ]
         self.repository.save_all(updated)
         self.history.append("returned " + equipment_id)
         return LoanResult.RETURNED
 
     def active_loans(self) -> list[Loan]:
         result = []
-        for l in self.repository.load_all():
-            if l.is_active:
-                result.append(l)
+        for loan in self.repository.load_all():
+            if loan.is_active:
+                result.append(loan)
         return result
 
     def earliest_due(self) -> date | None:
-        dates = [l.due_at for l in self.active_loans()]
+        dates = [loan.due_at for loan in self.active_loans()]
         if len(dates) == 0:
             return None
         return min(dates)

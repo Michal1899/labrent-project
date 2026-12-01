@@ -62,22 +62,22 @@ def main(argv=None):
             if len(loans) == 0:
                 print("Brak aktywnych wypozyczen")
             else:
-                for l in loans:
-                    if l.due_at < today:
+                for loan in loans:
+                    if loan.due_at < today:
                         marker = "!"
                     else:
                         marker = " "
                     print(
-                        f"{marker} {l.equipment_id} -> {l.borrower_id} (do {l.due_at.isoformat()})"
+                        f"{marker} {loan.equipment_id} -> {loan.borrower_id} (do {loan.due_at.isoformat()})"
                     )
             return 0
         elif args.command == "overdue":
             count = 0
-            for l in service.active_loans():
-                if l.is_overdue(today):
+            for loan in service.active_loans():
+                if loan.is_overdue(today):
                     count = count + 1
                     print(
-                        f"{l.equipment_id} {l.borrower_id} {(today - l.due_at).days} dni po terminie"
+                        f"{loan.equipment_id} {loan.borrower_id} {(today - loan.due_at).days} dni po terminie"
                     )
             if count == 0:
                 print("Brak przeterminowanych wypozyczen")
