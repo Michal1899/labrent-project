@@ -26,6 +26,32 @@ def build_parser():
     return parser
 
 
+def cmd_add(args, repo, service, today):
+    try:
+        loaned = date.fromisoformat(args.loaned_at)
+        due = date.fromisoformat(args.due_at)
+    except ValueError:
+        print("Bledna data, uzyj formatu RRRR-MM-DD")
+        return 2
+    result = service.register_loan(args.equipment_id, args.borrower_id, loaned, due)
+    if result == "CREATED":
+        print("Zarejestrowano wypozyczenie " + args.equipment_id)
+        return 0
+    if result == "UNAVAILABLE":
+        print("Sprzet jest niedostepny")
+        return 1
+    print("Niepoprawne dane wypozyczenia")
+    return 2
+
+
+def cmd_return(args, repo, service, today):
+    if service.return_loan(args.equipment_id) == "RETURNED":
+        print("Zarejestrowano zwrot " + args.equipment_id)
+        return 0
+    print("Nie znaleziono aktywnego wypozyczenia")
+    return 1
+
+
 def main(argv=None):
     parser = build_parser()
     args = parser.parse_args(argv)
@@ -36,32 +62,9 @@ def main(argv=None):
 
     try:
         if args.command == "add":
-            try:
-                loaned = date.fromisoformat(args.loaned_at)
-                due = date.fromisoformat(args.due_at)
-            except ValueError:
-                print("Bledna data, uzyj formatu RRRR-MM-DD")
-                return 2
-            result = service.register_loan(
-                args.equipment_id, args.borrower_id, loaned, due
-            )
-            if result == "CREATED":
-                print("Zarejestrowano wypozyczenie " + args.equipment_id)
-                return 0
-            elif result == "UNAVAILABLE":
-                print("Sprzet jest niedostepny")
-                return 1
-            else:
-                print("Niepoprawne dane wypozyczenia")
-                return 2
+            return cmd_add(args, repo, service, today)
         elif args.command == "return":
-            result = service.return_loan(args.equipment_id)
-            if result == "RETURNED":
-                print("Zarejestrowano zwrot " + args.equipment_id)
-                return 0
-            else:
-                print("Nie znaleziono aktywnego wypozyczenia")
-                return 1
+            return cmd_return(args, repo, service, today)
         elif args.command == "list":
             loans = service.active_loans()
             if len(loans) == 0:
