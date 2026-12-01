@@ -79,6 +79,16 @@ def test_next_due_prints_earliest_date(run):
     assert run("next-due") == (0, "Najblizszy termin zwrotu: 2026-12-03\n")
 
 
+def test_next_due_on_empty_register_reports_no_loans(run):
+    assert run("next-due") == (0, "Brak aktywnych wypozyczen\n")
+
+
+def test_next_due_after_all_loans_returned_reports_no_loans(run):
+    run("add", "EQ-001", "S-101", "2026-11-01", "2026-12-10")
+    run("return", "EQ-001")
+    assert run("next-due") == (0, "Brak aktywnych wypozyczen\n")
+
+
 def test_report_contains_summary_lines(run):
     run("add", "EQ-001", "S-101", "2026-11-01", "2026-11-10")
     code, out = run("report")
