@@ -1,8 +1,10 @@
-from enum import StrEnum
-from typing import List, Optional
 from dataclasses import replace
 from datetime import date
-from labrent.domain.loan import Loan, InvalidLoanData
+from enum import StrEnum
+
+from labrent.domain.loan import InvalidLoanData, Loan
+from labrent.domain.repository import LoanRepository
+
 
 class LoanResult(StrEnum):
     CREATED = "CREATED"
@@ -11,24 +13,29 @@ class LoanResult(StrEnum):
     RETURNED = "RETURNED"
     NOT_FOUND = "NOT_FOUND"
 
-class loanService:
-    def __init__(self, repository, history = []):
-        self.repository = repository
-        self.history = history
 
-    def find_active(self, loans, equipment_id: str) -> Optional[Loan]:
-        for l in loans:
-            if l.equipment_id == equipment_id and l.is_active == True:
-                return l
+class LoanService:
+    def __init__(
+        self, repository: LoanRepository, history: list[str] | None = None
+    ) -> None:
+        self.repository = repository
+        self.history: list[str] = [] if history is None else history
+
+    def find_active(self, loans: list[Loan], equipment_id: str) -> Loan | None:
+        for loan in loans:
+            if loan.equipment_id == equipment_id and loan.is_active:
+                return loan
         return None
 
-    def RegisterLoan(self, equipment_id: str, borrower_id: str, loaned_at: date, due_at: date) -> LoanResult:
+    def register_loan(
+        self, equipment_id: str, borrower_id: str, loaned_at: date, due_at: date
+    ) -> LoanResult:
         loans = self.repository.load_all()
-        if self.find_active(loans, equipment_id) != None:
+        if self.find_active(loans, equipment_id) is not None:
             return LoanResult.UNAVAILABLE
         try:
             loan = Loan(equipment_id, borrower_id, loaned_at, due_at)
-        except:
+        except InvalidLoanData:
             return LoanResult.INVALID
         self.repository.add(loan)
         self.history.append("registered " + equipment_id)
@@ -37,22 +44,24 @@ class loanService:
     def return_loan(self, equipment_id: str) -> LoanResult:
         loans = self.repository.load_all()
         found = self.find_active(loans, equipment_id)
-        if found == None:
+        if found is None:
             return LoanResult.NOT_FOUND
-        updated = [replace(l, is_active=False) if l is found else l for l in loans]
+        updated = [
+            replace(loan, is_active=False) if loan is found else loan for loan in loans
+        ]
         self.repository.save_all(updated)
         self.history.append("returned " + equipment_id)
         return LoanResult.RETURNED
 
-    def active_loans(self) -> List[Loan]:
-        result = []
-        for l in self.repository.load_all():
-            if l.is_active:
-                result.append(l)
+    def active_loans(self) -> list[Loan]:
+        result: list[Loan] = []
+        for loan in self.repository.load_all():
+            if loan.is_active:
+                result.append(loan)
         return result
 
-    def earliest_due(self) -> Optional[date]:
-        dates = [l.due_at for l in self.active_loans()]
+    def earliest_due(self) -> date | None:
+        dates = [loan.due_at for loan in self.active_loans()]
         if len(dates) == 0:
             return None
         return min(dates)
