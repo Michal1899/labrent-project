@@ -7,7 +7,7 @@ from labrent.infrastructure.json_repository import DataFileCorrupted, JsonLoanRe
 from labrent.reports import format_report, summarize
 
 
-def main(argv=None):
+def build_parser():
     parser = argparse.ArgumentParser(prog="labrent")
     parser.add_argument("--data", default="data/loans.json")
     parser.add_argument("--today", default=None)
@@ -23,6 +23,11 @@ def main(argv=None):
     sub.add_parser("report")
     sub.add_parser("overdue")
     sub.add_parser("next-due")
+    return parser
+
+
+def main(argv=None):
+    parser = build_parser()
     args = parser.parse_args(argv)
 
     repo = JsonLoanRepository(Path(args.data))
