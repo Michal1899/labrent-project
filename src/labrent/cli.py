@@ -6,7 +6,7 @@ from pathlib import Path
 from labrent.application.loan_service import LoanService
 from labrent.domain.repository import LoanRepository
 from labrent.infrastructure.json_repository import DataFileCorrupted, JsonLoanRepository
-from labrent.reports import format_report, summarize
+from labrent.reports import format_report
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -105,7 +105,6 @@ def cmd_report(
     args: argparse.Namespace, repo: LoanRepository, service: LoanService, today: date
 ) -> int:
     loans = repo.load_all()
-    summary = summarize(loans, today)
     print(format_report(loans, today))
     return 0
 
