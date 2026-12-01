@@ -1,6 +1,6 @@
 from datetime import date
+
 from labrent.domain.loan import Loan
-import os
 
 FOOTER = "Instrukcja: https://github.com/labrent-demo/labrent/blob/main/docs/instrukcja-uzytkownika-i-administratora-systemu-wypozyczen.md"
 
@@ -23,7 +23,7 @@ def format_report(loans: list[Loan], today: date, lines=[]):
     lines.append("Data: %s" % today.isoformat())
     summary = summarize(loans, today)
     for key in ("active", "closed", "overdue"):
-        lines.append("{}: {}".format(key, summary[key]))
+        lines.append(f"{key}: {summary[key]}")
     for i, l in enumerate(loans):
         status = "AKTYWNE" if l.is_active else "ZWROCONE"
         lines.append(f"{l.equipment_id} {l.borrower_id} {status}")

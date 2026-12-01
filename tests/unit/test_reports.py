@@ -1,4 +1,5 @@
 from datetime import date
+
 from labrent.domain.loan import Loan
 from labrent.reports import format_report, summarize
 

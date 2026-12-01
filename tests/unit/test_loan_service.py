@@ -1,4 +1,5 @@
 from datetime import date
+
 from labrent.application.loan_service import LoanResult, loanService
 from labrent.domain.loan import Loan
 

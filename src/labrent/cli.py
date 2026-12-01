@@ -1,6 +1,7 @@
 import argparse
 from datetime import date
 from pathlib import Path
+
 from labrent.application.loan_service import loanService
 from labrent.infrastructure.json_repository import DataFileCorrupted, JsonLoanRepository
 from labrent.reports import format_report, summarize
@@ -91,6 +92,6 @@ def main(argv=None):
             return 0
         else:
             return 2
-    except DataFileCorrupted as e:
+    except DataFileCorrupted:
         print("Uszkodzony plik danych")
         return 3

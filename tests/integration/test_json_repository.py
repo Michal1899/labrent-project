@@ -1,6 +1,8 @@
 import json
 from datetime import date
+
 import pytest
+
 from labrent.domain.loan import Loan
 from labrent.infrastructure.json_repository import DataFileCorrupted, JsonLoanRepository
 

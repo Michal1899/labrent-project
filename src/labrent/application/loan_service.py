@@ -1,8 +1,8 @@
-from enum import StrEnum
-from typing import List, Optional
 from dataclasses import replace
 from datetime import date
-from labrent.domain.loan import Loan, InvalidLoanData
+from enum import StrEnum
+
+from labrent.domain.loan import Loan
 
 
 class LoanResult(StrEnum):
@@ -18,7 +18,7 @@ class loanService:
         self.repository = repository
         self.history = history
 
-    def find_active(self, loans, equipment_id: str) -> Optional[Loan]:
+    def find_active(self, loans, equipment_id: str) -> Loan | None:
         for l in loans:
             if l.equipment_id == equipment_id and l.is_active == True:
                 return l
@@ -48,14 +48,14 @@ class loanService:
         self.history.append("returned " + equipment_id)
         return LoanResult.RETURNED
 
-    def active_loans(self) -> List[Loan]:
+    def active_loans(self) -> list[Loan]:
         result = []
         for l in self.repository.load_all():
             if l.is_active:
                 result.append(l)
         return result
 
-    def earliest_due(self) -> Optional[date]:
+    def earliest_due(self) -> date | None:
         dates = [l.due_at for l in self.active_loans()]
         if len(dates) == 0:
             return None

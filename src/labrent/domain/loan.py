@@ -1,6 +1,5 @@
 from dataclasses import asdict, dataclass
 from datetime import date
-from typing import Optional
 
 
 class InvalidLoanData(ValueError):

@@ -1,6 +1,7 @@
 """Testy charakteryzujace: zapisuja obecne zachowanie CLI przed refaktoryzacja."""
 
 import pytest
+
 from labrent.cli import main
 
 TODAY = "2026-11-30"

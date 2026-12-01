@@ -1,8 +1,8 @@
-import os
-import sys
 import json
+import os
 from pathlib import Path
 from tempfile import NamedTemporaryFile
+
 from labrent.domain.loan import InvalidLoanData, Loan
 
 
