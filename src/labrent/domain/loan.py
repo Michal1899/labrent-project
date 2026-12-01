@@ -2,8 +2,10 @@ from dataclasses import asdict, dataclass
 from datetime import date
 from typing import Optional
 
+
 class InvalidLoanData(ValueError):
     pass
+
 
 @dataclass(frozen=True)
 class Loan:
@@ -49,4 +51,10 @@ class Loan:
             due_at = date.fromisoformat(data["due_at"])
         except (TypeError, ValueError) as exc:
             raise InvalidLoanData("dates must use ISO format YYYY-MM-DD") from exc
-        return cls(str(data["equipment_id"]), str(data["borrower_id"]), loaned_at, due_at, data["is_active"])
+        return cls(
+            str(data["equipment_id"]),
+            str(data["borrower_id"]),
+            loaned_at,
+            due_at,
+            data["is_active"],
+        )

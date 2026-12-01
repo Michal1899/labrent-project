@@ -4,6 +4,7 @@ from dataclasses import replace
 from datetime import date
 from labrent.domain.loan import Loan, InvalidLoanData
 
+
 class LoanResult(StrEnum):
     CREATED = "CREATED"
     UNAVAILABLE = "UNAVAILABLE"
@@ -11,8 +12,9 @@ class LoanResult(StrEnum):
     RETURNED = "RETURNED"
     NOT_FOUND = "NOT_FOUND"
 
+
 class loanService:
-    def __init__(self, repository, history = []):
+    def __init__(self, repository, history=[]):
         self.repository = repository
         self.history = history
 
@@ -22,7 +24,9 @@ class loanService:
                 return l
         return None
 
-    def RegisterLoan(self, equipment_id: str, borrower_id: str, loaned_at: date, due_at: date) -> LoanResult:
+    def RegisterLoan(
+        self, equipment_id: str, borrower_id: str, loaned_at: date, due_at: date
+    ) -> LoanResult:
         loans = self.repository.load_all()
         if self.find_active(loans, equipment_id) != None:
             return LoanResult.UNAVAILABLE
