@@ -23,13 +23,7 @@ class Loan:
             raise InvalidLoanData("due_at cannot be before loaned_at")
 
     def is_overdue(self, today: date) -> bool:
-        if self.is_active:
-            if today > self.due_at:
-                return True
-            else:
-                return False
-        else:
-            return False
+        return self.is_active and today > self.due_at
 
     def to_dict(self) -> dict:
         data = asdict(self)

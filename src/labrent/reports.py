@@ -34,11 +34,11 @@ def format_report(
     if lines is None:
         lines = []
     lines.append("LabRent - raport wypozyczen")
-    lines.append("Data: %s" % today.isoformat())
+    lines.append(f"Data: {today.isoformat()}")
     summary = summarize(loans, today)
     for key in ("active", "closed", "overdue"):
         lines.append(f"{key}: {summary[key]}")
-    for i, loan in enumerate(loans):
+    for loan in loans:
         status = "AKTYWNE" if loan.is_active else "ZWROCONE"
         lines.append(f"{loan.equipment_id} {loan.borrower_id} {status}")
     lines.append(FOOTER)
