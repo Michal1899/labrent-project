@@ -19,8 +19,8 @@ class JsonLoanRepository:
             return []
         try:
             raw = json.loads(self.path.read_text(encoding="utf-8"))
-        except (OSError, json.JSONDecodeError):
-            raise DataFileCorrupted(f"cannot read {self.path.name}")
+        except (OSError, json.JSONDecodeError) as exc:
+            raise DataFileCorrupted(f"cannot read {self.path.name}") from exc
         if not isinstance(raw, list):
             raise DataFileCorrupted("root value must be a list")
         try:

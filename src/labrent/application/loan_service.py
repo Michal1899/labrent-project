@@ -2,7 +2,7 @@ from dataclasses import replace
 from datetime import date
 from enum import StrEnum
 
-from labrent.domain.loan import Loan
+from labrent.domain.loan import InvalidLoanData, Loan
 from labrent.domain.repository import LoanRepository
 
 
@@ -35,7 +35,7 @@ class LoanService:
             return LoanResult.UNAVAILABLE
         try:
             loan = Loan(equipment_id, borrower_id, loaned_at, due_at)
-        except:
+        except InvalidLoanData:
             return LoanResult.INVALID
         self.repository.add(loan)
         self.history.append("registered " + equipment_id)
