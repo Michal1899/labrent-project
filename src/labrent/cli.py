@@ -93,7 +93,11 @@ def cmd_overdue(
 def cmd_next_due(
     args: argparse.Namespace, repo: LoanRepository, service: LoanService, today: date
 ) -> int:
-    print("Najblizszy termin zwrotu: " + service.earliest_due().isoformat())
+    due = service.earliest_due()
+    if due is None:
+        print("Brak aktywnych wypozyczen")
+        return 0
+    print("Najblizszy termin zwrotu: " + due.isoformat())
     return 0
 
 
