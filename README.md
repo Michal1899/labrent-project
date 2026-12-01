@@ -18,5 +18,4 @@ Polecenia CLI: `add`, `return`, `list`, `overdue`, `next-due`, `report`
 (opcje globalne: `--data PLIK`, `--today RRRR-MM-DD`).
 
 Aby `git blame` pomijał commit formatujący, włącz plik: `git config blame.ignoreRevsFile .git-blame-ignore-revs`.
-
-Zadania i punktacja: `io_08_zadania_student.html`. Notatki o jakości kodu zapisuj w `docs/quality.md`.
+Notatki o jakości kodu zapisuj w `docs/quality.md`.
